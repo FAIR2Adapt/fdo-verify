@@ -1,0 +1,13 @@
+{
+  "package": "<model package>",
+  "version": "<version>",
+  "commit": "<commit>",
+  "working_tree_clean": true,
+  "params": {"<section>": {"<key>": "<value>"}},
+  "inputs_sha256": {"<input file>": "<sha256>", "<second input file>": "<sha256>"},
+  "outputs_sha256": {"<cells file>": "<sha256>", "<second output file>": "<sha256>"},
+  "environment": {"python": "<version>"},
+  "started": "<YYYY-MM-DDThh:mm:ss>",
+  "status": "completed",
+  "reused": false
+}

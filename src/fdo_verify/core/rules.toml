@@ -1,0 +1,38 @@
+# Acceptance rules: package-level policy for reading a comparison; records and verdicts carry the version and SHA-256.
+version = "1.2.0"
+
+[tolerance]                    # cross-site comparison tiers at cell support (one row per cell)
+bitwise_atol = 0.0             # identical values
+numerical_rtol = 1e-6          # same computation on another platform (floating point, library versions)
+numerical_atol = 1e-9          # floor; raised to one unit of the coarser declared output precision of the two runs
+statistical_spearman = 0.99    # same ranking of the cells although values differ (a reading, never a pass)
+max_one_sided_missing_fraction = 0.0   # a value present on one side only is a difference
+
+[tolerance_basis]              # why each tolerance has its value; recorded in every verdict next to the values
+[tolerance_basis.bitwise_atol]
+type = "absolute"
+basis = "exact deterministic expectation: identical values"
+calibration = "none needed"
+
+[tolerance_basis.numerical_rtol]
+type = "relative"
+basis = "a-priori numerical-analysis bound for the same double-precision computation executed on another platform (operation order, BLAS and library versions)"
+calibration = "uncalibrated: a-priori bound, not measured on a second platform"
+
+[tolerance_basis.numerical_atol]
+type = "absolute floor, raised by the declared output precision"
+basis = "1e-9 is the floor below which a difference between values near zero counts as none; with a declared output precision of d decimals the floor becomes one unit (10^-d): two values of one real number rounded independently to d decimals differ by at most one unit when the number straddles a rounding boundary"
+calibration = "a-priori; the one-unit rule is exact for the rounding step"
+
+[tolerance_basis.statistical_spearman]
+type = "rank correlation, diagnostic"
+basis = "a reading only: the statistical tier satisfies no profile; it names 'same ranking, other values' in the divergence report"
+calibration = "not applicable"
+
+[tolerance_basis.max_one_sided_missing_fraction]
+type = "fraction of the compared pairs"
+basis = "exact deterministic expectation: a deterministic output has no value present on one side only"
+calibration = "none needed"
+
+[privacy]
+min_members_per_cell = 3     # floor: cells with fewer members are never emitted or compared (a profile may raise it)

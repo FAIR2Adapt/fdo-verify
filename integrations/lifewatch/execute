@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Container step (Workflow Studio layout): /mnt/inputs/run = model outputs + run record or RO-Crate.
+set -euo pipefail
+RUN=${FDO_VERIFY_RUN:-/mnt/inputs/run}
+REFERENCE=${FDO_VERIFY_REFERENCE:-/mnt/inputs/reference}
+OUT=${FDO_VERIFY_OUT:-/mnt/outputs/verdict}
+PROFILE=${FDO_VERIFY_PROFILE:-/mnt/inputs/profile/verification_profile.toml}
+if [ ! -d "$REFERENCE" ] || [ -z "$(ls -A "$REFERENCE" 2>/dev/null)" ]; then
+  REFERENCE=/opt/fdo-verify/reference
+fi
+if [ ! -f "$PROFILE" ]; then
+  PROFILE=/opt/fdo-verify/verification_profile.toml
+fi
+if [ ! -f "$PROFILE" ]; then
+  echo "no verification profile mounted at /mnt/inputs/profile (exit 2)"
+  exit 2
+fi
+if [ -z "$(ls -A "$REFERENCE" 2>/dev/null)" ]; then
+  echo "no reference bundle mounted at /mnt/inputs/reference and none built into the image (exit 2)"
+  exit 2
+fi
+mkdir -p "$OUT"
+echo "fdo-verify compare: run=$RUN reference=$REFERENCE profile=$PROFILE out=$OUT"
+status=0
+fdo-verify compare --run "$RUN" --reference "$REFERENCE" --profile "$PROFILE" --out "$OUT" || status=$?
+echo "exit status $status (0 PASS; 5 INCONCLUSIVE; 3 FAIL; 2 bad input; 4 policy mismatch; 1 error)"
+exit $status

@@ -1,0 +1,26 @@
+{
+ "state": "provisional",
+ "created": "2026-01-01T00:00:00",
+ "origin": {
+  "implementation": "synthetic-two-stage-risk",
+  "independence": "same_implementation",
+  "note": "fixture: the reference is the generator's own output"
+ },
+ "scientific_validation": {
+  "status": "PENDING",
+  "note": "synthetic case: no published result exists"
+ },
+ "profile": {
+  "id": "synthetic_transfer_demo/cell-parity",
+  "version": "1.1.0",
+  "policy_sha256": "8e64b3c3edd99394880545b26cd4b6cb6630a0cb0615c79cfd9210ff33a827ed"
+ },
+ "approved_profiles": [
+  {
+   "id": "synthetic_transfer_demo/cell-parity",
+   "version": "1.1.0",
+   "policy_sha256": "8e64b3c3edd99394880545b26cd4b6cb6630a0cb0615c79cfd9210ff33a827ed",
+   "file": "verification_profile.toml"
+  }
+ ]
+}

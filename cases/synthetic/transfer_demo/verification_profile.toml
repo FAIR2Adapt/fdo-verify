@@ -1,0 +1,57 @@
+# Verification profile of the synthetic case (seeded data, no real place).
+id = "synthetic_transfer_demo/cell-parity"
+version = "1.1.0"
+scope = "Parity of the cell table of the synthetic two-stage risk fixture with its reference execution, and the declared consistency relations. Synthetic data; no scientific meaning."
+
+[support]
+kind = "grid_cell"
+cell_id = "cell_id"
+count = "n_units"
+policy = "exact"
+min_common_fraction = 1.0
+min_members_per_cell = 3
+file_patterns = ["cells*.csv"]
+
+[stages]
+order = ["exposure", "hazard", "risk", "classes"]
+required = ["exposure", "hazard", "risk", "classes"]
+exposure = ["exposure_density"]
+hazard = ["depth_index"]
+risk = ["risk_score"]
+classes = ["risk_class"]
+
+[variables]
+exposure_density = { kind = "float", unit = "units per cell", support = "cell", smoothing = "none", range = [0.0, 100.0] }
+depth_index = { kind = "float", unit = "index [0, 1]", support = "cell", smoothing = "none", range = [0.0, 1.0] }
+risk_score = { kind = "float", unit = "product", support = "cell", smoothing = "none", range = [0.0, 100.0] }
+risk_class = { kind = "integer", unit = "class 1-4", support = "cell", smoothing = "none", range = [1, 4] }
+
+[output_contract]
+required_outputs = ["public_cells"]
+require_output_digest = true
+
+[identity]
+required = ["software.name", "software.version", "software.commit", "effective_config_digest", "input.units"]
+pass_on = "match"
+
+[inputs]
+required_roles = ["units"]
+
+[environment]
+items = ["python", "numpy", "pandas"]
+gating = false
+
+[numerics]
+min_observations = 30
+max_nonfinite_fraction = 0.01
+
+[oracle]
+kind = "none"
+consistency = "mandatory"        # or "informative", "not_applicable"
+relations = [
+  { variable = "risk_score", product_of = ["exposure_density", "depth_index"], rtol = 1e-6, atol = 1e-6 },   # values rounded to 6 decimals
+]
+
+[reference]
+anchor_sha256 = "c0c4a012574d65b26cd68ccbac8a9b8320915bba786064a2a9cc66b9b4ed8fbd"
+expected_origin = "same_implementation"

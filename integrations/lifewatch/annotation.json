@@ -1,0 +1,36 @@
+{
+  "name": "FDOVerify",
+  "label": "fdo-verify: compare an execution with an accepted reference",
+  "description": "Reads the cell table and the run record of a model execution and compares them with a reference bundle under a verification profile: identity of software, parameters and input checksums; parity per stage; earliest difference. Writes a verdict and aggregated tables.",
+  "type": "DataAnalysing",
+  "dockerImage": "fdo-verify",
+  "parameters": [],
+  "inputs": [
+    {
+      "name": "run",
+      "type": "Directory",
+      "path": "/mnt/inputs/run",
+      "description": "outputs of the model step: cell table and run_record.json or ro-crate-metadata.json"
+    },
+    {
+      "name": "reference",
+      "type": "Directory",
+      "path": "/mnt/inputs/reference",
+      "description": "reference bundle (run_record.json, public/, checksums.sha256)"
+    },
+    {
+      "name": "profile",
+      "type": "Directory",
+      "path": "/mnt/inputs/profile",
+      "description": "verification_profile.toml"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "verdict",
+      "type": "Directory",
+      "path": "/mnt/outputs/verdict",
+      "description": "verdict.json, evidence_record.json, summary.md, identity.csv, triage_verdict.csv, variables.csv"
+    }
+  ]
+}

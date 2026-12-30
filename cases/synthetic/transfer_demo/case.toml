@@ -1,0 +1,5 @@
+# Synthetic case of the demo and the tests (seeded data, no real place).
+[case]
+name = "synthetic_transfer_demo"
+title = "Synthetic two-stage risk on a grid of cells"
+model = "synthetic-two-stage-risk"

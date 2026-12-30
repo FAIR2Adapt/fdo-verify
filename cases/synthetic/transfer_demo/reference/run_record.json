@@ -1,0 +1,108 @@
+{
+ "schema": "fdo-verify-run-record/2",
+ "run_id": "be1ac37f-a363-504a-9a56-01c96eb1ee09",
+ "status": "completed",
+ "started": "2026-01-01T00:00:00",
+ "completed": "2026-01-01T00:00:00",
+ "case": "synthetic_transfer_demo",
+ "software": {
+  "name": "synthetic-two-stage-risk",
+  "version": "0.1.0",
+  "commit": "0000000",
+  "dirty": false,
+  "driver": "none",
+  "site": "fixture generator"
+ },
+ "declared_config": {
+  "file": "case.toml (fixture)",
+  "sha256": "48c4b2edc68a98aed51a19ba82d55364648137c94aa23c13366255bf3c58fe46"
+ },
+ "effective_config": {
+  "sha256": "48c4b2edc68a98aed51a19ba82d55364648137c94aa23c13366255bf3c58fe46",
+  "declared_sha256": "48c4b2edc68a98aed51a19ba82d55364648137c94aa23c13366255bf3c58fe46",
+  "overrides": {},
+  "method": "sha256 of the canonical JSON (sorted keys, compact separators) of the resolved configuration",
+  "n_keys": 2
+ },
+ "decimal_precision": "6",
+ "inputs": [
+  {
+   "name": "units.csv",
+   "role": "units",
+   "kind": "generated",
+   "access": "public",
+   "sha256": "0cb9d42794fcf94f3ab8ced061516c9a5fad422496077c0996c1b1067b7f512b",
+   "pid": null
+  }
+ ],
+ "adapters": {},
+ "postprocessing": {},
+ "outputs": {
+  "public_cells": {
+   "path": "public/cells.csv",
+   "sha256": "b0ea0e6cff71f8f986d7074e4c85a227e661656afd34b689ee5275d10b5c4cd3",
+   "bytes": 7737
+  }
+ },
+ "approved_profiles": [
+  {
+   "id": "synthetic_transfer_demo/cell-parity",
+   "version": "1.1.0",
+   "policy_sha256": "8e64b3c3edd99394880545b26cd4b6cb6630a0cb0615c79cfd9210ff33a827ed",
+   "file": "verification_profile.toml"
+  }
+ ],
+ "environment": {
+  "python": "fixture",
+  "numpy": "fixture",
+  "pandas": "fixture"
+ },
+ "executor": {},
+ "fresh_execution": null,
+ "trust": {
+  "basis": "self-reported",
+  "evidence": null
+ },
+ "origin": {},
+ "variables": {
+  "exposure_density": {
+   "kind": "float",
+   "unit": "units per cell",
+   "support": "cell",
+   "smoothing": "none"
+  },
+  "depth_index": {
+   "kind": "float",
+   "unit": "index [0, 1]",
+   "support": "cell",
+   "smoothing": "none"
+  },
+  "risk_score": {
+   "kind": "float",
+   "unit": "product",
+   "support": "cell",
+   "smoothing": "none"
+  },
+  "risk_class": {
+   "kind": "integer",
+   "unit": "class 1-4",
+   "support": "cell",
+   "smoothing": "none"
+  }
+ },
+ "requested_profile": {},
+ "rules": {
+  "version": "1.2.0",
+  "sha256": "db11730fd3237706f1c4c3ccba7528626d0739576ebf4c5bd23984775377d88f",
+  "file": "rules.toml"
+ },
+ "profile": {
+  "id": "synthetic_transfer_demo/cell-parity",
+  "version": "1.1.0",
+  "policy_sha256": "8e64b3c3edd99394880545b26cd4b6cb6630a0cb0615c79cfd9210ff33a827ed"
+ },
+ "source": "none",
+ "notes": [],
+ "identity_level": "checksum-only",
+ "finalized": true
+}

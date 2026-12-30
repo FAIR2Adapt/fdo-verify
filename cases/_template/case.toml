@@ -1,0 +1,5 @@
+# TODO: replace every <...> value with the case's value.
+[case]
+name = "<case-name>"
+title = "<case title>"
+model = "<model and version>"

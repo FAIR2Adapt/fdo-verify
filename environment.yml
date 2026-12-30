@@ -1,0 +1,17 @@
+# Conda environment of fdo-verify.
+name: fdo-verify
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - git
+  - pip
+  - numpy
+  - pandas
+  - geopandas
+  - pyogrio
+  - shapely
+  - pyproj
+  - scipy
+  - pip:
+      - -e .

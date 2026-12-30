@@ -1,0 +1,26 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+cases/*/data/
+cases/*/results/
+cases/synthetic/case_b/
+# secrets and credentials
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+credentials*
+secrets*
+*.token
+cases/*/*.ipynb
+cases/*/*.docx
+external/
+.tile_cache/
+dist/
+build/
+*.egg-info/
+.venv*/
+tests/private/

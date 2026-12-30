@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fdo-verify"
+version = "1.1.0"
+description = "FAIR2Adapt verification core: identity, parity and evidence-linked verdicts for case-study model runs"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = [
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "geopandas>=1.0",
+    "pyogrio>=0.9",
+    "pyproj>=3.6",
+    "shapely>=2.0",
+    "scipy>=1.13",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.15"]
+
+[project.scripts]
+fdo-verify = "fdo_verify.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+fdo_verify = ["core/rules.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/public"]
+filterwarnings = ["error::scipy.stats.ConstantInputWarning"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]

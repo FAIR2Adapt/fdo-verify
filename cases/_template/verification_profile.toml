@@ -1,0 +1,48 @@
+# TODO: replace every <...> value with the case's value.
+id = "<case-name>/cell-parity"
+version = "0.1.0"
+scope = "<what a PASS means>"
+
+[claim]                          # level a PASS establishes
+level = "V1"                     # V1 or V2
+
+[support]                        # the table of cells that is compared
+kind = "<cell kind>"
+cell_id = "<cell id column>"
+count = "<member count column>"
+policy = "coverage"              # or "exact"
+file_patterns = ["<cells file pattern>"]
+
+[output_contract]                # outputs a run must contain
+required_outputs = ["public_cells"]
+
+[identity]                       # run-description items that must equal the reference
+required = ["software.name", "software.version", "software.commit"]
+
+[numerics]                       # minimum data for a verdict
+min_observations = 30
+max_nonfinite_fraction = 0.01
+
+[reference]
+anchor_sha256 = ""               # set by reference --pin
+
+[expect]                         # optional, checked at V0
+# file = "<cells file name>"
+# format = "FlatGeobuf"          # or "GeoJSON", "CSV"
+# rows = <number of cells>
+# min_members = 3
+# cell_area_m2 = <median cell area>
+# inputs = { <role> = <source files> }
+# parameters = { "<section.key>" = <value> }
+
+[[variables]]                    # one entry per variable
+name = "<variable>"
+stage = "<stage>"
+kind = "float"                   # or "integer"
+# range = [<low>, <high>]        # optional, checked at V0
+# rtol = 1e-6                    # optional, replaces rules value
+# atol = 1e-9                    # optional, replaces rules value
+# min_spearman = 0.90            # optional, read at V3
+# positive_only = true           # V3: pairs with values > 0
+# classes = [<break>, <break>]   # V3: class breaks
+# within_one_class = 0.95        # optional, read at V3

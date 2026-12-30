@@ -1,0 +1,10 @@
+# Pinned versions used by CI (Python 3.12).
+geopandas==1.2.0
+pyogrio==0.13.0
+shapely==2.2.0
+pyproj==3.8.0
+scipy==1.18.1
+numpy==2.5.4
+pandas==3.1.0
+pytest==9.2.0
+ruff==0.17.8
